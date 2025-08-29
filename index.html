@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe App Design (HTML/CSS Only)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 2rem; 
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .hidden {
+            display: none !important;
+        }
+        .active-tab {
+            color: #4338ca;
+            border-color: #4338ca;
+            background-color: #eef2ff;
+        }
+        .favorite-icon {
+            color: #ef4444; /* red-500 */
+        }
+
+        /* Hamburger Menu Styling */
+        .hamburger-menu {
+            position: relative;
+            z-index: 50;
+        }
+        .hamburger-menu-icon {
+            cursor: pointer;
+        }
+        .hamburger-menu-content {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 200px;
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .hamburger-menu:hover .hamburger-menu-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .menu-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            font-weight: 500;
+            color: #4a5568;
+            transition: background-color 0.2s;
+        }
+        .menu-item:hover {
+            background-color: #f0f4ff;
+            color: #4338ca;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Navbar with Hamburger Menu -->
+    <nav class="bg-white shadow-md rounded-b-xl mb-8">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center relative">
+            <div class="flex items-center space-x-4">
+                <svg class="w-8 h-8 text-indigo-600" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM8 17h8v2H8v-2zm0-4h8v2H8v-2zm-2-4h12l.01-6L14 2H6c-1.11 0-2 .89-2 2v14h2V9z" />
+                </svg>
+                <span class="text-xl font-bold text-gray-800">रेसिपी ऐप</span>
+            </div>
+
+            <!-- Hamburger Menu Icon -->
+            <div class="hamburger-menu">
+                <svg class="hamburger-menu-icon w-8 h-8 text-gray-600 hover:text-indigo-600 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+
+                <!-- Hamburger Menu Content -->
+                <!-- Note: This menu will not be functional as there is no JavaScript. -->
+                <div class="hamburger-menu-content">
+                    <a href="#" class="menu-item">Settings</a>
+                    <a href="#" class="menu-item">Share</a>
+                    <a href="#" class="menu-item">About</a>
+                    <a href="#" class="menu-item">My Order</a>
+                    <a href="#" class="menu-item">मेरी कार्ट (My Cart)</a>
+                    <a href="#" class="menu-item">मेरा अकाउंट (My Account)</a>
+                    <a href="#" class="menu-item">हेल्प सेंटर (Help Center)</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container mx-auto p-4 md:p-8 bg-white rounded-2xl shadow-lg">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-6">व्यंजनों की खोज करें</h1>
+
+        <!-- Search Bar - Not functional without JS -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+            <input type="text" placeholder="व्यंजन का नाम दर्ज करें (Enter dish name)" class="flex-1 p-4 rounded-full border-2 border-gray-300 focus:outline-none focus:border-indigo-500 transition-colors duration-300">
+            <button class="bg-gray-400 text-white font-semibold py-4 px-8 rounded-full shadow-md cursor-not-allowed">
+                खोजें (Search)
+            </button>
+        </div>
+
+        <!-- Recipe Cards (Static placeholders) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Recipe Card 1 -->
+            <div class="card cursor-pointer">
+                <div class="relative">
+                    <img src="https://placehold.co/600x400/000000/FFFFFF?text=Recipe+1" alt="Placeholder Recipe" class="w-full h-48 object-cover rounded-t-xl">
+                    <button class="absolute top-2 right-2 p-2 rounded-full bg-white bg-opacity-75 cursor-not-allowed">
+                        <svg class="w-6 h-6 favorite-icon" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <h2 class="text-xl font-semibold mb-2">पहला व्यंजन (Dish 1)</h2>
+                    <p class="text-gray-600">कैलोरी: 350</p>
+                </div>
+            </div>
+
+            <!-- Recipe Card 2 -->
+            <div class="card cursor-pointer">
+                <div class="relative">
+                    <img src="https://placehold.co/600x400/409C40/FFFFFF?text=Recipe+2" alt="Placeholder Recipe" class="w-full h-48 object-cover rounded-t-xl">
+                    <button class="absolute top-2 right-2 p-2 rounded-full bg-white bg-opacity-75 cursor-not-allowed">
+                        <svg class="w-6 h-6 favorite-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <h2 class="text-xl font-semibold mb-2">दूसरा व्यंजन (Dish 2)</h2>
+                    <p class="text-gray-600">कैलोरी: 480</p>
+                </div>
+            </div>
+
+            <!-- Recipe Card 3 -->
+            <div class="card cursor-pointer">
+                <div class="relative">
+                    <img src="https://placehold.co/600x400/805AD5/FFFFFF?text=Recipe+3" alt="Placeholder Recipe" class="w-full h-48 object-cover rounded-t-xl">
+                    <button class="absolute top-2 right-2 p-2 rounded-full bg-white bg-opacity-75 cursor-not-allowed">
+                        <svg class="w-6 h-6 favorite-icon" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <h2 class="text-xl font-semibold mb-2">तीसरा व्यंजन (Dish 3)</h2>
+                    <p class="text-gray-600">कैलोरी: 290</p>
+                </div>
+            </div>
+
+            <!-- More cards can be added here -->
+
+        </div>
+    </div>
+</body>
+</html>
